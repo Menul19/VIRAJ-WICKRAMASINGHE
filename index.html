@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viraj Wickramasinghe | Engineering Technology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text: #0f172a;
+            --card: #ffffff;
+            --primary: #0369a1;
+            --secondary: #0ea5e9;
+            --hero-text: #075985;
+            --logo-grad: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+        }
+
+        .dark-mode {
+            --bg: #020617;
+            --text: #f1f5f9;
+            --card: #1e293b;
+            --primary: #38bdf8;
+            --hero-text: #7dd3fc;
+            --logo-grad: linear-gradient(135deg, #38bdf8 0%, #0369a1 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            transition: 0.3s;
+            overflow-x: hidden;
+        }
+
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.2; }
+
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .dark-mode nav { background: rgba(2, 6, 23, 0.9); border-bottom-color: rgba(255,255,255,0.1); }
+
+        .logo-top { font-weight: 800; font-size: 1.1rem; color: var(--primary); font-family: 'Orbitron', sans-serif; }
+
+        .theme-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .hero {
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), 
+                        url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .dark-mode .hero {
+            background: linear-gradient(rgba(2, 6, 23, 0.85), rgba(2, 6, 23, 0.85)), 
+                        url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=2000');
+        }
+
+        .hero h1 { 
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.6rem, 5vw, 3rem);
+            margin: 0;
+            color: var(--hero-text);
+            letter-spacing: 2px;
+        }
+
+        .container { max-width: 1000px; margin: -60px auto 50px; padding: 0 20px; }
+
+        .main-card {
+            background: var(--card);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .profile-side { text-align: center; }
+        
+        .et-logo-box {
+            width: 180px;
+            height: 180px;
+            background: var(--logo-grad);
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 15px 35px rgba(3, 105, 161, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .et-logo-text {
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 70px;
+            font-weight: 900;
+            letter-spacing: -4px;
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        .tab-nav { 
+            background: #f1f5f9; 
+            padding: 6px; 
+            border-radius: 15px; 
+            display: inline-flex; 
+            margin-bottom: 30px;
+        }
+        .dark-mode .tab-nav { background: #0f172a; }
+
+        .tab-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 700;
+            color: #64748b;
+            transition: 0.3s;
+        }
+        .tab-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+        .tab-content { display: none; animation: slideIn 0.5s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes slideIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        .info-box {
+            background: linear-gradient(to bottom right, rgba(3, 105, 161, 0.03), rgba(3, 105, 161, 0.08));
+            border: 1px solid rgba(3, 105, 161, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .wa-btn {
+            background: #22c55e;
+            color: white;
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.2);
+        }
+
+        .fb-btn {
+            background: #1877f2;
+            color: white;
+            box-shadow: 0 10px 20px rgba(24, 119, 242, 0.2);
+        }
+
+        .btn:hover { transform: translateY(-3px); opacity: 0.9; }
+
+        @media (max-width: 850px) { 
+            .main-card { grid-template-columns: 1fr; padding: 30px; } 
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <div class="logo-top">VIRAJ WICKRAMASINGHE</div>
+        <button class="theme-btn" onclick="toggleTheme()">MODE ✨</button>
+    </nav>
+
+    <div class="hero">
+        <h1>ENGINEERING TECHNOLOGY</h1>
+        <p style="color: var(--primary); font-weight: 600; margin-top: 10px;">Future Focused Engineering Education</p>
+    </div>
+
+    <div class="container">
+        <div class="main-card">
+            <div class="profile-side">
+                <div class="et-logo-box">
+                    <span class="et-logo-text">ET</span>
+                </div>
+                <h2 style="margin-top: 25px; font-weight: 800;">Viraj Wickramasinghe</h2>
+                <p>BSC (HONS) in Civil & Structural Eng<br><b>All Class Teacher</b></p>
+                
+                <div class="social-links">
+                    <a href="https://wa.me/94740066497" target="_blank" class="btn wa-btn">
+                        WhatsApp සම්බන්ධ වන්න
+                    </a>
+                    <a href="https://www.facebook.com/share/1FjTq53xsp/" target="_blank" class="btn fb-btn">
+                        Facebook Page එකට පිවිසෙන්න
+                    </a>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="showTab(event, '2026')">2026 A/L</button>
+                    <button class="tab-btn" onclick="showTab(event, '2027')">2027 A/L</button>
+                </div>
+
+                <div id="2026" class="tab-content active">
+                    <div class="info-box">
+                        <h3 style="color: var(--primary);">2026 Theory Batch</h3>
+                        <p>🟡 <b>ප්‍රින්සිපියා - බණ්ඩාරවෙල</b></p>
+                        <p>⏰ ඉරිදා: පෙ.ව 8:00 - පෙ.ව 11:00</p>
+                        <hr style="opacity: 0.1; margin: 20px 0;">
+                        <p style="color: var(--primary); font-weight: bold;">#VirajWickramasinghe #ET #2026Theory</p>
+                    </div>
+                </div>
+
+                <div id="2027" class="tab-content">
+                    <div class="info-box">
+                        <h3 style="color: var(--primary);">2027 Theory Batch</h3>
+                        <p>🟡 <b>ප්‍රින්සිපියා - බණ්ඩාරවෙල</b></p>
+                        <p>⏰ ඉරිදා: පෙ.ව 11:30 - ප.ව 2:30</p>
+                        <hr style="opacity: 0.1; margin: 20px 0;">
+                        <p style="color: var(--primary); font-weight: bold;">#VirajWickramasinghe #ET #2027Theory</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() { document.body.classList.toggle('dark-mode'); }
+
+        function showTab(evt, year) {
+            var i, content, buttons;
+            content = document.getElementsByClassName("tab-content");
+            for (i = 0; i < content.length; i++) { content[i].classList.remove("active"); }
+            buttons = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < buttons.length; i++) { buttons[i].classList.remove("active"); }
+            document.getElementById(year).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            for(let i=0; i<60; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 1,
+                    speedX: Math.random() * 0.6 - 0.3, speedY: Math.random() * 0.6 - 0.3
+                });
+            }
+        }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = document.body.classList.contains('dark-mode') ? '#ffffff' : '#0369a1';
+            particles.forEach(p => {
+                p.x += p.speedX; p.y += p.speedY;
+                if(p.x > canvas.width) p.x = 0; if(p.y > canvas.height) p.y = 0;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+        init(); animate();
+        window.onresize = init;
+    </script>
+</body>
+</html>
